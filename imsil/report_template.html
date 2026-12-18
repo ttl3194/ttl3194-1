@@ -81,7 +81,7 @@ td.ex{color:var(--muted);text-decoration:line-through}
 
 <div class="wrap">
   <header>
-    <div class="tag">임실군 · 아파트 매매 · 2026.01.01 ~ 11.24</div>
+    <div class="tag">임실군 · 아파트 매매 · 2026.01.01 ~ 12.18</div>
     <h1>임실군 아파트 시세 분석</h1>
     <p class="lead">국토교통부 실거래가 신고분(임실군 전체, 아파트 매매)으로 월별 시세 흐름을 보고, 평형별·층별로 전월이나 전 분기보다 2% 이상 움직인 곳을 찾아 원인을 따졌음. 아래에서 단지·면적·층을 고르면 매도 의뢰 물건의 예상 매매가를 거래사례비교법으로 산정함.</p>
     <div class="chips" id="chips"></div>
@@ -135,7 +135,7 @@ td.ex{color:var(--muted);text-decoration:line-through}
     <h3>분기별 (전 분기 대비)</h3>
     <div class="tw"><table id="tSegQ"></table></div>
     <h3>분기별 변동 요인 분석</h3>
-    <p class="note" style="margin:0">전 분기보다 평당가가 2% 이상 움직인 곳만 표시함. 강조된 칸을 누르면 아래 목록의 해당 줄이 표시됨. 4분기는 10~11월 거래만 포함. 세부 근거는 요청 시 제공.</p>
+    <p class="note" style="margin:0">전 분기보다 평당가가 2% 이상 움직인 곳만 표시함. 강조된 칸을 누르면 아래 목록의 해당 줄이 표시됨. 4분기는 12월 18일까지 거래만 포함. 세부 근거는 요청 시 제공.</p>
     <div class="flags" id="flags"></div>
     <h3>월별 평당가 (참고)</h3>
     <div class="tw"><table id="tSegM"></table></div>
@@ -149,7 +149,7 @@ const D = __DATA__;
 const $ = id => document.getElementById(id);
 const won = v => v == null ? "-" : v >= 10000 ? (v/10000).toFixed(2).replace(/0$/,"").replace(/\.0$/,"") + "억" : Math.round(v).toLocaleString() + "만";
 const pct = v => (v > 0 ? "+" : "") + v.toFixed(1) + "%";
-const M = Array.from({length:11}, (_, i) => i + 1);
+const M = Array.from({length:12}, (_, i) => i + 1);
 
 // 요약 칩
 const tx = D.tx, total = tx.length;
@@ -160,12 +160,12 @@ $("chips").innerHTML =
   `<span class="chip">거래 단지 <b>${new Set(tx.map(t=>t.name)).size}곳</b></span>` +
   `<span class="chip">중위 매매가 <b>${won(med(tx.map(t=>t.price)))}</b></span>` +
   `<span class="chip">대표 단지 코아루 65㎡ 중위 <b>${won(med(korea.map(t=>t.price)))}</b> (${korea.length}건)</span>` +
-  `<span class="chip">기준일 <b>2026.11.24</b></span>`;
+  `<span class="chip">기준일 <b>2026.12.18</b></span>`;
 
 // 월별 차트: 막대=건수, 선=전체 평당가, 점선=코아루 65㎡ 평당가
 (function chart(){
   const W=900,H=300,L=56,R=56,T=20,B=34, svg=$("chart");
-  const x = m => L + (m - 0.5) * (W - L - R) / 11;
+  const x = m => L + (m - 0.5) * (W - L - R) / 12;
   const maxN = Math.max(...D.monthly.map(d=>d.n)), nMax = Math.ceil(maxN/4)*4;
   const kMonthly = M.map(m => { const s = korea.filter(t=>t.m===m); return s.length ? s.reduce((a,t)=>a+t.pp,0)/s.length : null; });
   const ppVals = D.monthly.map(d=>d.pp).concat(kMonthly).filter(v=>v);
@@ -176,7 +176,7 @@ $("chips").innerHTML =
     s += `<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1"/>` +
          `<text x="${L-6}" y="${y+4}" text-anchor="end">${Math.round(v).toLocaleString()}</text>` +
          `<text x="${W-R+6}" y="${yN(nMax*i/4)+4}">${nMax*i/4}건</text>`; }
-  const bw = (W-L-R)/11*0.5;
+  const bw = (W-L-R)/12*0.5;
   D.monthly.forEach(d => { if(!d.n) return; s += `<rect x="${x(d.m)-bw/2}" y="${yN(d.n)}" width="${bw}" height="${H-B-yN(d.n)}" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="0.6"><title>${d.m}월 ${d.n}건</title></rect>`; });
   const line = (vals, dash, col) => { const pts = M.map((m,i)=>vals[i]?[x(m),yP(vals[i])]:null).filter(Boolean);
     return `<polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="${col}" stroke-width="2.2" ${dash?'stroke-dasharray="5 4"':""}/>` +
@@ -219,7 +219,7 @@ function renderSeg(){
       h += `<td>${c.pp.toLocaleString()}만<small>${c.n}건 · ${won(c.price)}</small></td>`; });
     h += `<td>${s.pp.toLocaleString()}만</td></tr>`; });
   $("tSegM").innerHTML = h + "</tbody>";
-  h = `<thead><tr><th>${mode==="area"?"평형":"층"}</th>${[1,2,3,4].map(q=>`<th>${q}분기${q===4?"(10~11월)":""}</th>`).join("")}</tr></thead><tbody>`;
+  h = `<thead><tr><th>${mode==="area"?"평형":"층"}</th>${[1,2,3,4].map(q=>`<th>${q}분기${q===4?"(~12.18)":""}</th>`).join("")}</tr></thead><tbody>`;
   S.forEach(s => { h += `<tr><td>${s.label}</td>`;
     s.quarters.forEach((c,i) => { const e = s.qoq[i]; const id = `f-${mode}-${s.key}-q${c.q}`;
       if(!c.n){ h += "<td>-</td>"; return; }
@@ -248,7 +248,7 @@ renderSeg();
 // 매도 예상가 산정
 const names = [...new Set(tx.map(t=>t.name))].sort((a,b)=> tx.filter(t=>t.name===b).length - tx.filter(t=>t.name===a).length);
 $("selName").innerHTML = names.map(n=>`<option>${n}</option>`).join("");
-$("selMonth").innerHTML = M.map(m=>`<option value="${m}" ${m===11?"selected":""}>2026년 ${m}월</option>`).join("");
+$("selMonth").innerHTML = M.map(m=>`<option value="${m}" ${m===12?"selected":""}>2026년 ${m}월</option>`).join("");
 function fband(f){ return f===1?"F1":f<=3?"L":f<=9?"M":"H"; }
 function areas(n){ const s = {}; tx.filter(t=>t.name===n).forEach(t => { const k = t.area.toFixed(2); s[k]=(s[k]||0)+1; });
   return Object.entries(s).sort((a,b)=>b[1]-a[1]); }

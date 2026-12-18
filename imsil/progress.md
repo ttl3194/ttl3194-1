@@ -5,7 +5,7 @@
 - analyze.py 완료(data.json). 다음 report_template.html
 - report 빌드됨 imsil_report.html
 
-## 현재 상태 (2026-11-24 저장)
+## 현재 상태 (2026-12-18 갱신: 임실 실거래 12.18까지 75건)
 - 전북 지도: jeonbuk/jeonbuk_apt_map.html (게시 https://claude.ai/artifact/YBn284sHLrBHAdECzTvoH3)
   - 전주·군산·익산 30건↑, 나머지 11개 시군 5건↑ 단지 312곳
   - 임실군 클릭 → 창: 임실 시세분석(매도 예상가 맨 위, 월별 추이, 분기별 변동요인 20자 요약) + 임실 정적 지도

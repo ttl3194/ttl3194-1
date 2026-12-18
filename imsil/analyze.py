@@ -92,7 +92,7 @@ def seg_tables(key, labels):
     for k, lab in labels.items():
         S = [r for r in R if r[key] == k]
         months = []
-        for m in range(1, 12):
+        for m in range(1, 13):
             s = [r for r in S if r['m'] == m]
             months.append({'m': m, 'n': len(s), 'pp': avg([r['pp'] for r in s]), 'price': avg([r['price'] for r in s])})
         mom = []
@@ -127,7 +127,7 @@ def seg_tables(key, labels):
     return res
 
 monthly = []
-for m in range(1, 12):
+for m in range(1, 13):
     s = [r for r in R if r['m'] == m]
     monthly.append({'m': m, 'n': len(s), 'avg': avg([r['price'] for r in s]),
                     'med': round(st.median([r['price'] for r in s])) if s else None,
@@ -161,7 +161,7 @@ for g, s in G.items():
 slopes.sort(reverse=True)
 time_rate = round(slopes[0][1], 3)   # 표본이 가장 많은 그룹(지역 대표 단지)을 기본 시점수정률로
 out = {
-    'generated': '2026-11-24', 'source': '국토교통부 아파트 매매 실거래가(법정동코드 52750, 계약일 2026-01-01~2026-11-24 신고분)',
+    'generated': '2026-12-18', 'source': '국토교통부 아파트 매매 실거래가(법정동코드 52750, 계약일 2026-01-01~2026-12-18 신고분)',
     'tx': [{k: r[k] for k in ('date', 'm', 'q', 'name', 'price', 'area', 'floor', 'build', 'dong', 'ab', 'fb')} | {'pp': round(r['pp'])} for r in sorted(R, key=lambda r: r['date'])],
     'monthly': monthly,
     'area': seg_tables('ab', AREA), 'floor': seg_tables('fb', FLOOR),
