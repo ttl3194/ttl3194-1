@@ -88,7 +88,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var
 <div class="wrap">
   <header>
     <h1>전북 아파트 거래 지도</h1>
-    <p>2026년 1월 1일부터 11월 23일까지 매매 신고가 많은 아파트 단지를 시·군·구별로 표시했음. 전주·군산·익산은 30건 이상, 정읍·완주·김제·남원·고창·부안·순창·임실·장수·진안·무주는 5건 이상 단지를 넣었음. 시군구를 누르면 그 지역이 확대되면서 읍·면·동 경계와 이름이 함께 나오고, 해당 단지가 점으로 표시됨. 마우스 휠이나 두 손가락으로 더 확대할 수 있음.</p>
+    <p>2026년 1월 1일부터 12월 28일까지 매매 신고가 많은 아파트 단지를 시·군·구별로 표시했음. 전주·군산·익산은 30건 이상, 정읍·완주·김제·남원·고창·부안·순창·임실·장수·진안·무주는 5건 이상 단지를 넣었음. 시군구를 누르면 그 지역이 확대되면서 읍·면·동 경계와 이름이 함께 나오고, 해당 단지가 점으로 표시됨. 마우스 휠이나 두 손가락으로 더 확대할 수 있음.</p>
     <div class="chips" id="chips"></div>
   </header>
 
@@ -113,7 +113,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var
     <h2>시군구별 전체 목록</h2>
     <p>거래 건수는 계약해제 신고분을 뺀 매매 건수임. 평균가는 기간 중 거래 전체(모든 평형)의 평균이라 평형별 시세와 다름.</p>
     <div id="tables"></div>
-    <p class="src">자료: 국토교통부 아파트 매매 실거래가(공공데이터포털 RTMSDataSvcAptTrade, 2026-11-24 기준 집계). 경계: 행정동 경계(vuski/admdongkor 2025)를 시군구로 합친 것.</p>
+    <p class="src">자료: 국토교통부 아파트 매매 실거래가(공공데이터포털 RTMSDataSvcAptTrade, 2026-12-28 기준 집계). 경계: 행정동 경계(vuski/admdongkor 2025)를 시군구로 합친 것.</p>
   </section>
 </div>
 
@@ -164,7 +164,7 @@ document.getElementById("chips").innerHTML =
   `<span class="chip">대상 단지 <b>${total}</b>곳</span>` +
   `<span class="chip">해당 단지 매매 합계 <b>${txSum.toLocaleString()}</b>건</span>` +
   `<span class="chip">최다 거래 <b>${d3.greatest(main,d=>d.tx).name}</b> (${d3.max(main,d=>d.tx)}건)</span>` +
-  `<span class="chip">기간 <b>2026.01.01 ~ 11.23</b></span>`;
+  `<span class="chip">기간 <b>2026.01.01 ~ 12.28</b></span>`;
 
 const svg = d3.select("#map"), W = 600, H = 480;
 svg.attr("viewBox", `0 0 ${W} ${H}`);
